@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude без воды — Telegram-канал</title>
+<meta name="description" content="Новости Claude, рабочие приёмы и инструменты для Claude Code. Три поста в день, коротко и по делу.">
+<meta name="theme-color" content="#141413">
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="Claude без воды — Telegram-канал">
+<meta property="og:description" content="Новости Claude, приёмы и инструменты для Claude Code. Коротко и по делу.">
+<meta property="og:image" content="https://baza.botyard.site/go/logo.png">
+<!--
+  Лендинг рекламы @claudedry (Яндекс Директ). Кнопки ведут на пригласительную ссылку объявлений —
+  по ней в Telegram видно, сколько вступило с рекламы.
+  METRIKA_ID — номер счётчика Метрики для baza.botyard.site; 0 — без счётчика.
+  Цель «subscribe» (JavaScript-событие) — нажатие «Подписаться», её создать в Метрике.
+-->
+<style>
+  :root { --bg: #141413; --card: #1d1d1b; --line: #2e2d2a; --text: #ece9e2; --muted: #a8a49b; --accent: #d97757; --accent-ink: #141413; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 480px; margin: 0 auto; padding: 24px 18px 40px; text-align: center; }
+  .logo { width: 132px; height: 132px; border-radius: 28px; border: 1px solid var(--line); }
+  h1 { margin: 18px 0 10px; font-size: 28px; line-height: 1.2; }
+  h1 span { color: var(--accent); }
+  .lead { margin: 0 auto 22px; max-width: 400px; color: var(--muted); font-size: 17px; }
+  .btn { display: block; width: 100%; padding: 17px 20px; border-radius: 14px; background: var(--accent); color: var(--accent-ink);
+         font-size: 19px; font-weight: 700; text-decoration: none; }
+  .btn:active { transform: translateY(1px); }
+  .sub { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+  .card { margin-top: 24px; padding: 18px 18px 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); text-align: left; }
+  .card h2 { margin: 0 0 10px; font-size: 18px; text-align: center; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .slots li { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .slots li:first-child, .ex li:first-child { border-top: 0; }
+  .slots b { flex: 0 0 52px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .ex li { padding: 9px 0 9px 20px; border-top: 1px solid var(--line); position: relative; }
+  .ex li::before { content: "›"; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
+  .qr { display: none; margin-top: 24px; }
+  .qr img { width: 168px; height: 168px; padding: 10px; border-radius: 14px; background: #ece9e2; }
+  .qr p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+  @media (hover: hover) and (pointer: fine) { .qr { display: block; } }
+  .bottom { margin-top: 24px; }
+  footer { margin-top: 22px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" width="132" height="132" alt="Claude без воды">
+  <h1>Claude <span>без воды</span></h1>
+  <p class="lead">Telegram-канал для тех, кто работает с Claude и Claude Code. Что вышло, как этим пользоваться и какие инструменты стоит поставить. Без пересказа пресс-релизов.</p>
+
+  <a class="btn js-sub" href="https://t.me/+_oJqeXGsuZ0wZjc6" data-place="top">Подписаться в Telegram</a>
+  <p class="sub">Бесплатно, отписаться можно в любой момент</p>
+
+  <div class="qr">
+    <img src="qr.svg" alt="QR-код канала в Telegram">
+    <p>С компьютера: наведи камеру телефона</p>
+  </div>
+
+  <section class="card">
+    <h2>Три поста в день</h2>
+    <ul class="slots">
+      <li><b>10:00</b><span>Новости: релизы Claude, Claude Code и API — что поменялось для тебя</span></li>
+      <li><b>14:00</b><span>Приём: промпт, настройка или хук, который можно повторить за 5 минут</span></li>
+      <li><b>19:00</b><span>Инструмент: скилл или MCP-сервер, который стоит попробовать</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Из последних постов</h2>
+    <ul class="ex">
+      <li>Хук, который запрещает Claude Code трогать .env</li>
+      <li>Как заставить Claude действовать сразу, а не давать советы</li>
+      <li>Prefill ответа: чистый JSON без лишних вступлений</li>
+      <li>MCP-сервер с картой кода проекта: меньше чтения файлов, меньше токенов</li>
+      <li>Как проверить промпт перед продакшеном через тесты</li>
+    </ul>
+  </section>
+
+  <div class="bottom">
+    <a class="btn js-sub" href="https://t.me/+_oJqeXGsuZ0wZjc6" data-place="bottom">Подписаться в Telegram</a>
+  </div>
+  <footer>Время московское. Неофициальный канал, не связан с Anthropic.</footer>
+</main>
+<script>
+  var METRIKA_ID = 0;
+  if (METRIKA_ID) {
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      k = e.createElement(t); a = e.getElementsByTagName(t)[0];
+      k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(METRIKA_ID, "init", { ssr: true, webvisor: true, clickmap: true, trackLinks: true, accurateTrackBounce: true });
+  }
+  document.querySelectorAll(".js-sub").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      if (!METRIKA_ID || !window.ym) return;
+      // переход в Telegram уводит со страницы — сначала отправляем цель, потом идём (не дольше 400 мс)
+      ev.preventDefault();
+      var gone = false, go = function () { if (!gone) { gone = true; location.href = a.href; } };
+      ym(METRIKA_ID, "reachGoal", "subscribe", { place: a.dataset.place }, go);
+      setTimeout(go, 400);
+    });
+  });
+</script>
+</body>
+</html>
