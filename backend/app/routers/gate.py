@@ -27,6 +27,7 @@ async def gate_check(x_telegram_init_data: str = Header(...), source: str | None
     is_admin = user["tg_id"] in settings.admin_ids
     return {
         "subscribed": subscribed,
+        "channel": settings.channel_handle,
         "user": {
             "tg_id": user["tg_id"],
             "username": user["username"],
@@ -42,4 +43,4 @@ async def gate_recheck(x_telegram_init_data: str = Header(...)):
         raise HTTPException(401, "initData: no user")
     await rate_limit_recheck(user["tg_id"])
     subscribed = await check_subscription(user["tg_id"], force=True)
-    return {"subscribed": subscribed}
+    return {"subscribed": subscribed, "channel": settings.channel_handle}

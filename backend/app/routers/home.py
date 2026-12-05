@@ -1,3 +1,4 @@
+from app.config import settings
 from fastapi import APIRouter, Depends
 
 from app.db import get_pool, get_redis
@@ -99,6 +100,7 @@ async def home(user: dict = Depends(require_subscribed)):
 
     return {
         "whats_new": whats_new,
+        "channel": settings.channel_handle,
         "counts": dict(counts),
         "stats": stats,
         "top_prompts": [dict(r) for r in top_prompts],

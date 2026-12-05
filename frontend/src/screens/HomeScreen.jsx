@@ -24,7 +24,7 @@ export function HomeScreen({ user, onNavigate }) {
     <>
       <AppHeader
         title="База"
-        subtitle="без воды · @claudedry"
+        subtitle={`без воды · @${data?.channel ?? "claudedry"}`}
         action={
           user?.is_admin && (
             <span className="chip" onClick={() => onNavigate("admin")}>

@@ -87,7 +87,7 @@ async def _fetch_subscription_status(tg_id: int) -> bool:
     url = TELEGRAM_API.format(token=settings.bot_token)
     try:
         async with httpx.AsyncClient(timeout=5.0) as client:
-            resp = await client.get(url, params={"chat_id": settings.channel_username, "user_id": tg_id})
+            resp = await client.get(url, params={"chat_id": settings.channel_chat, "user_id": tg_id})
             data = resp.json()
         if not data.get("ok"):
             return await _fallback_from_pg(tg_id)

@@ -3,7 +3,16 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     bot_token: str
-    channel_username: str = "@claudedry"
+    channel_username: str = "@claudedry"  # публичное имя: текст и ссылки (Коп AI: 14.12 → @kop_ai)
+    channel_id: str = ""  # числовой id канала для getChatMember; переименование канала его не меняет
+
+    @property
+    def channel_chat(self) -> str:
+        return self.channel_id or self.channel_username
+
+    @property
+    def channel_handle(self) -> str:
+        return self.channel_username.lstrip("@")
     tech_chat_id: str = ""
     database_url: str  # postgresql://user:pass@localhost:5432/botyard
     redis_url: str = "redis://localhost:6379/0"

@@ -15,7 +15,7 @@ import { getReadingTime } from "../lib/readingTime";
 // Теперь: показываем статью целиком. Если пришли по deep link — именно ту, за которой
 // пришли; иначе первую из витрины. Наружу доступны только статьи с preview: true
 // во frontmatter, всё остальное по-прежнему за гейтом (routers/public.py).
-export function GateScreen({ previewSlug, onRecheckSuccess }) {
+export function GateScreen({ previewSlug, onRecheckSuccess, channel = "claudedry" }) {
   const [checking, setChecking] = useState(false);
   const [failed, setFailed] = useState(false);
   const [entry, setEntry] = useState(null);
@@ -68,7 +68,7 @@ export function GateScreen({ previewSlug, onRecheckSuccess }) {
   }, [previewSlug]);
 
   const handleSubscribeClick = () => {
-    window.open("https://t.me/claudedry", "_blank");
+    window.open(`https://t.me/${channel}`, "_blank");
   };
 
   const handleRecheck = async () => {
@@ -91,7 +91,7 @@ export function GateScreen({ previewSlug, onRecheckSuccess }) {
   const cta = (
     <div className="gate-cta">
       <p className="gate-cta__title">
-        {entry ? "Это одна статья из базы" : "Доступ открыт подписчикам @claudedry"}
+        {entry ? "Это одна статья из базы" : `Доступ открыт подписчикам @${channel}`}
       </p>
       <pre className="gate-cta__tree">
 {`baza/
@@ -100,11 +100,11 @@ export function GateScreen({ previewSlug, onRecheckSuccess }) {
 └── prompts    (${counts?.prompts_count ?? "…"} промптов)`}
       </pre>
       <p className="gate-cta__hint">
-        Остальное открывается подпиской на <b>@claudedry</b>. Бесплатно, отписаться
+        Остальное открывается подпиской на <b>@{channel}</b>. Бесплатно, отписаться
         можно в любой момент.
       </p>
       <button className="btn btn--primary gate-cta__btn" onClick={handleSubscribeClick}>
-        Подписаться на @claudedry
+        Подписаться на @{channel}
       </button>
       <button className="btn btn--ghost gate-cta__btn" onClick={handleRecheck} disabled={checking}>
         {checking ? "Проверяю…" : "Я подписался — проверить"}

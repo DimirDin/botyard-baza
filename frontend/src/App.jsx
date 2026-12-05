@@ -51,6 +51,7 @@ export default function App() {
   const [home, setHome] = useState(null);
   const [previewSlug, setPreviewSlug] = useState(null);
   const [user, setUser] = useState(null);
+  const [channel, setChannel] = useState("claudedry"); // публичное имя канала с бэкенда (переименование 14.12)
   const [screen, setScreen] = useState("home");
   const [screenParam, setScreenParam] = useState(null);
   const [history, setHistory] = useState([]);
@@ -75,6 +76,7 @@ export default function App() {
       .gateCheck(resolveSourceParam(startParam))
       .then((res) => {
         setGateState(res.subscribed ? "ok" : "blocked");
+        if (res.channel) setChannel(res.channel);
         if (res.user) setUser(res.user);
         if (res.subscribed) {
           const deepLink = resolveStartParam(startParam);
@@ -138,6 +140,7 @@ export default function App() {
         <AmbientBackground screen="gate" />
         <GateScreen
           previewSlug={previewSlug}
+          channel={channel}
           onRecheckSuccess={() => setGateState("ok")}
         />
       </>

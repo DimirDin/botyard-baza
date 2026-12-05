@@ -16,7 +16,7 @@ import urllib.request
 import redis
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
-CHANNEL_USERNAME = os.environ.get("CHANNEL_USERNAME", "@claudedry")
+CHANNEL_USERNAME = os.environ.get("CHANNEL_ID") or os.environ.get("CHANNEL_USERNAME", "@claudedry")  # id переживает переименование
 REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
 REDIS_KEY = "baza:stats:subscribers"
 
