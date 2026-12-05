@@ -93,7 +93,7 @@ async def start(message: Message):
                               url=f"https://t.me/{CHANNEL_USERNAME.lstrip('@')}")],
     ])
     await message.answer(
-        "Baza без воды — энциклопедия по Claude Code / Claude.ai / API.\n\n"
+        "Коп AI · База. Первое досье — «Дело: Claude»: Claude Code, Claude.ai, API, скиллы и MCP.\n\n"
         f"Доступ открыт подписчикам {CHANNEL_USERNAME}. Жми «Открыть Baza» и подтверди подписку внутри.",
         reply_markup=kb,
     )
@@ -108,7 +108,7 @@ async def help_command(message: Message):
     ])
     await message.answer(
         "Что внутри Baza:\n\n"
-        "📚 База — статьи по Claude Code, Claude.ai и API, без воды\n"
+        "📚 База — статьи по Claude Code, Claude.ai и API\n"
         "🧰 Инструменты — проверенные репозитории: MCP, плагины, агенты\n"
         "💬 Промпты — готовые шаблоны с подстановкой переменных\n"
         "🧭 Гид — путь от первого диалога до продакшена, 5 уровней\n"

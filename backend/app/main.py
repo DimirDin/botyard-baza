@@ -14,7 +14,7 @@ async def lifespan(app: FastAPI):
     await close_db()
 
 
-app = FastAPI(title="Baza без воды — API", lifespan=lifespan)
+app = FastAPI(title="Коп AI · База — API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

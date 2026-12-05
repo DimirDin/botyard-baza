@@ -178,7 +178,7 @@ button {
   font-family: var(--font-mono);
 }
 .btn--outline-accent:hover {
-  background: rgba(224, 130, 86, 0.1);
+  background: rgba(255, 212, 0, 0.1);
   color: var(--accent);
 }
 
@@ -893,7 +893,7 @@ button {
   width: 100%;
   max-width: 440px;
   height: 160px;
-  background: radial-gradient(ellipse at center, rgba(224, 130, 86, 0.12) 0%, rgba(224, 130, 86, 0.02) 55%, transparent 75%);
+  background: radial-gradient(ellipse at center, rgba(255, 212, 0, 0.12) 0%, rgba(255, 212, 0, 0.02) 55%, transparent 75%);
   pointer-events: none;
   z-index: 0;
 }
@@ -906,7 +906,7 @@ button {
   background: var(--accent);
   z-index: 20;
   transition: width 100ms linear;
-  box-shadow: 0 0 6px rgba(224, 130, 86, 0.6);
+  box-shadow: 0 0 6px rgba(255, 212, 0, 0.6);
 }
 
 .toast-notification {
@@ -1115,3 +1115,26 @@ button {
   flex: none;
   color: var(--accent);
 }
+
+/* Коп AI: лента «Дело: Claude» над разделами — фирменный элемент (оградительная лента). */
+.case-tape {
+  margin: var(--sp-2) calc(-1 * var(--sp-4)) var(--sp-4);
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: rotate(-1.5deg);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 6px 0;
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.9);
+}
+.case-tape span {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: var(--fs-3);
+  letter-spacing: 0.08em;
+  padding-left: var(--sp-4);
+}
+
+/* Коп AI: иконки меню нарисованы в оранжевом — приводим к монохрому, активная — светлее. */
+.bottom-nav__png { filter: grayscale(1) brightness(1.4); }
+.bottom-nav__item--active .bottom-nav__png { filter: grayscale(1) brightness(2.2); }

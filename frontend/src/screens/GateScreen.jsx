@@ -120,7 +120,7 @@ export function GateScreen({ previewSlug, onRecheckSuccess, channel = "claudedry
 
   return (
     <>
-      <AppHeader title="Baza" subtitle="без воды" />
+      <AppHeader title="Коп AI · База" subtitle="дело: Claude" />
       <div className="page">
         {loadingEntry && <Spinner />}
         {!loadingEntry && entry && (

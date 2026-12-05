@@ -23,8 +23,8 @@ export function HomeScreen({ user, onNavigate }) {
   return (
     <>
       <AppHeader
-        title="База"
-        subtitle={`без воды · @${data?.channel ?? "claudedry"}`}
+        title="Коп AI · База"
+        subtitle={`@${data?.channel ?? "claudedry"}`}
         action={
           user?.is_admin && (
             <span className="chip" onClick={() => onNavigate("admin")}>
@@ -38,6 +38,10 @@ export function HomeScreen({ user, onNavigate }) {
         {!error && !data && <Spinner />}
         {data && (
           <>
+            {/* Коп AI: всё, что было про Claude, — первое досье базы; дальше рядом встанут дела других моделей. */}
+            <div className="case-tape" aria-label="Дело: Claude">
+              <span>ДЕЛО: CLAUDE • ДЕЛО: CLAUDE • ДЕЛО: CLAUDE • ДЕЛО: CLAUDE</span>
+            </div>
             <StatsBar stats={data.stats} />
 
             {/* Что прибавилось с прошлого захода. Приходит только если есть что
